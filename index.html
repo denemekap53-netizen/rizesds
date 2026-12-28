@@ -1,39 +1,5 @@
-<!DOCTYPE html>
-<html lang="tr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TYT/AYT & LGS Sınav Portalı</title>
-  <link rel="stylesheet" href="css/style.css">
-  <!-- Supabase JS kütüphanesi -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-</head>
-<body>
-
-  <div class="container">
-    <!-- GİRİŞ EKRANI -->
-    <div id="login-section" class="card">
-      <h1>Sınav Portalı</h1>
-      <p class="subtitle">TYT/AYT & LGS Yönetim Sistemi</p>
-
-      <form id="login-form">
-        <div class="form-group">
-          <label for="username">Kullanıcı Adı / Kurum Kodu</label>
-          <input type="text" id="username" placeholder="Örn: admin veya 530001" required>
-        </div>
-
-        <div class="form-group">
-          <label for="password">Şifre</label>
-          <input type="password" id="password" placeholder="Şifrenizi girin" required>
-        </div>
-
-        <button type="submit" id="login-btn">Giriş Yap</button>
-        <div id="error-msg" class="error-msg"></div>
-      </form>
-    </div>
-
-    <!-- GİRİŞ SONRASI EKRAN (TEST PANELİ) -->
-    <div id="dashboard-section" class="card hidden">
+<!-- GİRİŞ SONRASI EKRAN -->
+    <div id="dashboard-section" class="card wide hidden">
       <div class="header-row">
         <div>
           <h2 id="welcome-text">Hoş geldiniz</h2>
@@ -41,13 +7,12 @@
         </div>
         <button id="logout-btn" class="btn-secondary">Çıkış Yap</button>
       </div>
-      <hr>
-      <p class="success-msg">✅ Supabase bağlantısı ve giriş testi başarılı!</p>
       <div id="user-info" class="info-box"></div>
-    </div>
-  </div>
 
-  <!-- Modüler JS Dosyamız -->
-  <script type="module" src="js/main.js"></script>
-</body>
-</html>
+      <div class="tabs">
+        <button type="button" class="tab-btn active" data-tab="lgs">LGS</button>
+        <button type="button" class="tab-btn" data-tab="tyt-ayt">TYT / AYT</button>
+      </div>
+
+      <div id="module-container"></div>
+    </div>
